@@ -10,6 +10,7 @@ import { AutonomyCurve } from "./components/AutonomyCurve";
 export default function App() {
   const {
     profile: PROFILE,
+    portraitUrl,
     metrics: METRICS,
     builds: BUILDS,
     milestones: CAREER_TIMELINE,
@@ -364,15 +365,28 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="border border-dashed border-[#B5AEA0] bg-[#FAF8F4] p-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#B45309] mb-1">
-                  Portrait Plate
-                </p>
-                <p className="font-serif text-2xl text-[#141413]">{PROFILE.fullName}</p>
-                <p className="text-xs text-[#6B665D] mt-1">
-                  Reserved for your real editorial portrait or on-site headshot.
-                </p>
-              </div>
+              {portraitUrl ? (
+                <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
+                  <img
+                    src={portraitUrl}
+                    alt={PROFILE.fullName}
+                    className="w-full aspect-[4/5] object-cover"
+                  />
+                  <figcaption className="pt-2 px-1 font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
+                    {PROFILE.fullName} · {PROFILE.location}
+                  </figcaption>
+                </figure>
+              ) : (
+                <div className="border border-dashed border-[#B5AEA0] bg-[#FAF8F4] p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#B45309] mb-1">
+                    Portrait Plate
+                  </p>
+                  <p className="font-serif text-2xl text-[#141413]">{PROFILE.fullName}</p>
+                  <p className="text-xs text-[#6B665D] mt-1">
+                    Upload your headshot in the Admin Studio to display it here.
+                  </p>
+                </div>
+              )}
 
               <div className="border border-[#D6D0C4] bg-[#FAF8F4] p-6">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-[#7C776E] mb-4">
