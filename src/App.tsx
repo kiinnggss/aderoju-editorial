@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Linkedin, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, PlayCircle, ShieldCheck } from "lucide-react";
 import {
   DISCIPLINES,
   HARDWARE_ECOSYSTEM,
@@ -68,17 +68,17 @@ export default function App() {
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-7">
-              <h1 className="font-serif text-6xl sm:text-7xl lg:text-[84px] leading-[0.94] tracking-tight text-[#141413] mb-7">
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-[82px] leading-[0.96] tracking-tight text-[#141413] mb-6">
                 Precision solar &amp; electrical systems built to endure.
               </h1>
-              <p className="text-base sm:text-lg text-[#45423C] leading-relaxed max-w-xl mb-8">
+              <p className="text-sm sm:text-lg text-[#45423C] leading-relaxed max-w-xl mb-7">
                 {PROFILE.bio}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href="#index"
-                  className="inline-flex items-center gap-2 bg-[#141413] px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#F4F1EA] hover:bg-[#B45309] transition"
+                  className="inline-flex items-center justify-center gap-2 bg-[#141413] px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#F4F1EA] hover:bg-[#B45309] transition"
                 >
                   Inspect Dossier
                 </a>
@@ -86,7 +86,7 @@ export default function App() {
                   href={PROFILE.companyUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-[#141413] px-5 py-3 font-mono text-xs uppercase tracking-wider text-[#141413] hover:bg-[#141413] hover:text-[#F4F1EA] transition"
+                  className="inline-flex items-center justify-center gap-1.5 border border-[#141413] px-5 py-3 font-mono text-xs uppercase tracking-wider text-[#141413] hover:bg-[#141413] hover:text-[#F4F1EA] transition"
                 >
                   {PROFILE.companyName}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -95,15 +95,15 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5">
-              <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
+              <figure className="mx-auto max-w-[320px] sm:max-w-md lg:max-w-none border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
                 <img
-                  src="./images/real-hero-solar.jpg"
-                  alt="Solar power system by Engr. Aderoju Oluwatosin Olawuyi"
-                  className="w-full aspect-[4/3] object-cover"
+                  src={portraitUrl}
+                  alt={PROFILE.fullName}
+                  className="w-full aspect-[4/5] object-cover object-top"
                 />
                 <figcaption className="pt-2.5 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
-                  <span>Plate 01 · Aderoju Energy Systems LTD</span>
-                  <span className="text-[#B45309]">Ibadan &amp; Lagos</span>
+                  <span>{PROFILE.name}</span>
+                  <span className="text-[#B45309]">Founder &amp; CEO</span>
                 </figcaption>
               </figure>
             </div>
@@ -188,11 +188,11 @@ export default function App() {
 
             {/* Right: Active Dossier Plate */}
             <div className="lg:col-span-7 border border-[#D6D0C4] bg-[#FAF8F4]">
-              <div className="aspect-[16/10] bg-[#141413] overflow-hidden">
+              <div className="aspect-[4/4] sm:aspect-[4/3] bg-[#141413] overflow-hidden">
                 <img
                   src={currentBuild.image}
                   alt={currentBuild.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
 
@@ -365,28 +365,16 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              {portraitUrl ? (
-                <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
-                  <img
-                    src={portraitUrl}
-                    alt={PROFILE.fullName}
-                    className="w-full aspect-[4/5] object-cover"
-                  />
-                  <figcaption className="pt-2 px-1 font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
-                    {PROFILE.fullName} · {PROFILE.location}
-                  </figcaption>
-                </figure>
-              ) : (
-                <div className="border border-dashed border-[#B5AEA0] bg-[#FAF8F4] p-6">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#B45309] mb-1">
-                    Portrait Plate
-                  </p>
-                  <p className="font-serif text-2xl text-[#141413]">{PROFILE.fullName}</p>
-                  <p className="text-xs text-[#6B665D] mt-1">
-                    Upload your headshot in the Admin Studio to display it here.
-                  </p>
-                </div>
-              )}
+              <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
+                <img
+                  src="./images/real-hero-solar.jpg"
+                  alt="Solar power installation by Aderoju Energy Systems LTD"
+                  className="w-full aspect-[4/4] object-cover"
+                />
+                <figcaption className="pt-2 px-1 font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
+                  Field Solar Deployment · {PROFILE.companyName}
+                </figcaption>
+              </figure>
 
               <div className="border border-[#D6D0C4] bg-[#FAF8F4] p-6">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-[#7C776E] mb-4">
@@ -428,10 +416,10 @@ export default function App() {
             <p className="text-sm text-[#4A4741] leading-relaxed mb-7 max-w-lg">
               For engineering consultations, technical partnerships, or speaking inquiries.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 bg-[#141413] px-5 py-3 font-mono text-xs uppercase tracking-wider text-[#F4F1EA] hover:bg-[#B45309] transition"
+                className="inline-flex items-center justify-center gap-2 bg-[#141413] px-5 py-3 font-mono text-xs uppercase tracking-wider text-[#F4F1EA] hover:bg-[#B45309] transition"
               >
                 <Mail className="h-3.5 w-3.5" />
                 {PROFILE.email}
@@ -440,19 +428,19 @@ export default function App() {
                 href={`https://wa.me/${PROFILE.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-[#141413] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#141413] hover:bg-[#141413] hover:text-[#F4F1EA] transition"
+                className="inline-flex items-center justify-center gap-2 border border-[#141413] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#141413] hover:bg-[#141413] hover:text-[#F4F1EA] transition"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
               </a>
               <a
-                href={PROFILE.linkedinUrl}
+                href={PROFILE.tiktokUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-[#D6D0C4] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#45423C] hover:border-[#141413] transition"
+                className="inline-flex items-center justify-center gap-2 border border-[#D6D0C4] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#45423C] hover:border-[#141413] transition"
               >
-                <Linkedin className="h-3.5 w-3.5" />
-                LinkedIn
+                <PlayCircle className="h-3.5 w-3.5 text-[#B45309]" />
+                TikTok ({PROFILE.tiktokHandle})
               </a>
             </div>
           </div>
