@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, Linkedin, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import {
-  BUILDS,
-  CAREER_TIMELINE,
-  CREDENTIALS,
   DISCIPLINES,
   HARDWARE_ECOSYSTEM,
-  METRICS,
-  PROFILE,
 } from "./data/personalData";
+import { useLivePortfolio } from "./data/useLivePortfolio";
 import { AutonomyCurve } from "./components/AutonomyCurve";
 
 export default function App() {
+  const {
+    profile: PROFILE,
+    metrics: METRICS,
+    builds: BUILDS,
+    milestones: CAREER_TIMELINE,
+    credentials: CREDENTIALS,
+  } = useLivePortfolio();
   const [activeBuildIndex, setActiveBuildIndex] = useState(0);
-  const currentBuild = BUILDS[activeBuildIndex];
+  const currentBuild = BUILDS[activeBuildIndex] ?? BUILDS[0];
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] text-[#141413]">
