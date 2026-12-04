@@ -63,7 +63,7 @@ export default function App() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6B665D] mb-8">
             <span>Monograph · Electrical &amp; Solar Engineering</span>
-            <span>{PROFILE.location} · Est. 2016</span>
+            <span>{PROFILE.location} · Est. 2018</span>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
@@ -97,13 +97,13 @@ export default function App() {
             <div className="lg:col-span-5">
               <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
                 <img
-                  src="./images/hero-inverter-wall.jpg"
-                  alt="10 kVA hybrid solar inverter wall by Engr. Aderoju"
+                  src="./images/real-hero-solar.jpg"
+                  alt="Solar power system by Engr. Aderoju Oluwatosin Olawuyi"
                   className="w-full aspect-[4/3] object-cover"
                 />
                 <figcaption className="pt-2.5 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
-                  <span>Plate 01 · 10 kVA Hybrid Wall</span>
-                  <span className="text-[#B45309]">15.36 kWh LiFePO4</span>
+                  <span>Plate 01 · Aderoju Energy Systems LTD</span>
+                  <span className="text-[#B45309]">Ibadan &amp; Lagos</span>
                 </figcaption>
               </figure>
             </div>
