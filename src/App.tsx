@@ -1,11 +1,20 @@
-import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, PlayCircle, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUp, ArrowUpRight, CheckCircle2, Mail, MessageCircle, PlayCircle, ShieldCheck } from "lucide-react";
 import {
   DISCIPLINES,
   HARDWARE_ECOSYSTEM,
 } from "./data/personalData";
+import { HERO_SOLAR_IMG } from "./data/bundledAssets";
 import { useLivePortfolio } from "./data/useLivePortfolio";
 import { AutonomyCurve } from "./components/AutonomyCurve";
+
+const EDITORIAL_NAV = [
+  { id: "index", label: "01 · Index" },
+  { id: "simulation", label: "02 · Simulation" },
+  { id: "practice", label: "03 · Practice" },
+  { id: "ledger", label: "04 · Ledger" },
+  { id: "contact", label: "05 · Contact" },
+];
 
 export default function App() {
   const {
@@ -17,33 +26,68 @@ export default function App() {
     credentials: CREDENTIALS,
   } = useLivePortfolio();
   const [activeBuildIndex, setActiveBuildIndex] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("");
   const currentBuild = BUILDS[activeBuildIndex] ?? BUILDS[0];
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 32);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+
+      let current = "";
+      for (const item of EDITORIAL_NAV) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 165) current = item.id;
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] text-[#141413]">
+      <div className="paper-grain" aria-hidden="true" />
+
       {/* Minimal Swiss Masthead Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#D6D0C4] bg-[#F4F1EA]/95 backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <header
+        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+          isScrolled
+            ? "border-[#C7C0B2] bg-[#F4F1EA]/82 backdrop-blur-xl shadow-[0_8px_28px_rgba(20,20,19,0.06)]"
+            : "border-[#D6D0C4] bg-[#F4F1EA]/95 backdrop-blur-sm"
+        }`}
+      >
+        <div
+          className={`mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
+            isScrolled ? "min-h-[54px]" : "min-h-[66px]"
+          }`}
+        >
           <a href="#top" className="font-mono text-xs font-semibold uppercase tracking-[0.2em]">
             {PROFILE.fullName}
           </a>
 
           <nav className="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-wider text-[#5A564F]">
-            <a href="#index" className="hover:text-[#141413] transition">
-              01 · Index
-            </a>
-            <a href="#simulation" className="hover:text-[#141413] transition">
-              02 · Simulation
-            </a>
-            <a href="#practice" className="hover:text-[#141413] transition">
-              03 · Practice
-            </a>
-            <a href="#ledger" className="hover:text-[#141413] transition">
-              04 · Ledger
-            </a>
-            <a href="#contact" className="hover:text-[#141413] transition">
-              05 · Contact
-            </a>
+            {EDITORIAL_NAV.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`transition ${
+                  activeSection === item.id ? "text-[#B45309] font-semibold" : "hover:text-[#141413]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <a
@@ -56,6 +100,11 @@ export default function App() {
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
+        <div
+          aria-hidden="true"
+          className="absolute left-0 bottom-0 h-[1.5px] w-full origin-left bg-[#B45309] pointer-events-none"
+          style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
+        />
       </header>
 
       {/* Editorial Hero Spread */}
@@ -99,6 +148,9 @@ export default function App() {
                 <img
                   src={portraitUrl}
                   alt={PROFILE.fullName}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full aspect-[4/5] object-cover object-top"
                 />
                 <figcaption className="pt-2.5 px-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
@@ -192,6 +244,9 @@ export default function App() {
                 <img
                   src={currentBuild.image}
                   alt={currentBuild.title}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -367,8 +422,11 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <figure className="border border-[#D6D0C4] bg-[#FAF8F4] p-2.5">
                 <img
-                  src="./images/real-hero-solar.jpg"
+                  src={HERO_SOLAR_IMG}
                   alt="Solar power installation by Aderoju Energy Systems LTD"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full aspect-[4/4] object-cover"
                 />
                 <figcaption className="pt-2 px-1 font-mono text-[10px] uppercase tracking-wider text-[#6B665D]">
@@ -477,6 +535,17 @@ export default function App() {
           <span>{PROFILE.location}</span>
         </div>
       </footer>
+
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        className={`fixed right-5 bottom-5 z-40 inline-flex h-10 w-10 items-center justify-center border border-[#141413]/25 bg-[#FAF8F4]/95 text-[#141413] backdrop-blur-sm shadow-sm transition-all duration-300 hover:border-[#B45309] hover:text-[#B45309] cursor-pointer ${
+          isScrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+        }`}
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
     </div>
   );
 }
