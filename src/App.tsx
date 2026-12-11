@@ -120,7 +120,7 @@ export default function App() {
               <h1 className="font-serif text-5xl sm:text-7xl lg:text-[82px] leading-[0.96] tracking-tight text-[#141413] mb-6">
                 Precision solar &amp; electrical systems built to endure.
               </h1>
-              <p className="text-sm sm:text-lg text-[#45423C] leading-relaxed max-w-xl mb-7">
+              <p className="text-sm sm:text-lg text-[#45423C] leading-relaxed max-w-[64ch] mb-7">
                 {PROFILE.bio}
               </p>
 
@@ -165,7 +165,7 @@ export default function App() {
           <div className="mt-14 pt-8 border-t border-[#D6D0C4] grid grid-cols-2 lg:grid-cols-4 gap-8">
             {METRICS.map((m, idx) => (
               <div key={m.label}>
-                <p className="font-mono text-[10px] text-[#7C776E] mb-1">
+                <p className="font-mono text-[10px] text-[#5C5850] mb-1">
                   0{idx + 1}
                 </p>
                 <p className="font-serif text-4xl text-[#141413]">{m.value}</p>
@@ -212,7 +212,7 @@ export default function App() {
                     <div>
                       <p
                         className={`font-mono text-[10px] uppercase tracking-wider mb-1 ${
-                          selected ? "text-[#F59E0B]" : "text-[#7C776E]"
+                          selected ? "text-[#F59E0B]" : "text-[#5C5850]"
                         }`}
                       >
                         0{idx + 1} · {b.category} · {b.year}
@@ -228,7 +228,7 @@ export default function App() {
                     </div>
                     <span
                       className={`font-mono text-[11px] shrink-0 mt-1 ${
-                        selected ? "text-[#F59E0B]" : "text-[#7C776E]"
+                        selected ? "text-[#F59E0B]" : "text-[#5C5850]"
                       }`}
                     >
                       {selected ? "ACTIVE" : "VIEW"}
@@ -265,19 +265,19 @@ export default function App() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-[#D6D0C4] font-mono text-xs mb-6">
                   <div>
-                    <span className="block text-[10px] text-[#7C776E]">INVERTER</span>
+                    <span className="block text-[10px] text-[#5C5850]">INVERTER</span>
                     <strong className="text-[#141413]">{currentBuild.inverterSpec}</strong>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-[#7C776E]">STORAGE</span>
+                    <span className="block text-[10px] text-[#5C5850]">STORAGE</span>
                     <strong className="text-[#141413]">{currentBuild.storageSpec}</strong>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-[#7C776E]">ARRAY</span>
+                    <span className="block text-[10px] text-[#5C5850]">ARRAY</span>
                     <strong className="text-[#141413]">{currentBuild.solarSpec}</strong>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-[#7C776E]">RESULT</span>
+                    <span className="block text-[10px] text-[#5C5850]">RESULT</span>
                     <strong className="text-[#15803D]">{currentBuild.outcomeMetric}</strong>
                   </div>
                 </div>
@@ -299,7 +299,7 @@ export default function App() {
 
                 <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[#E5E0D5] text-xs">
                   <div>
-                    <p className="font-mono uppercase tracking-wider text-[#7C776E] mb-2">
+                    <p className="font-mono uppercase tracking-wider text-[#5C5850] mb-2">
                       Hardware Stack
                     </p>
                     <ul className="space-y-1.5 text-[#33312C]">
@@ -312,7 +312,7 @@ export default function App() {
                     </ul>
                   </div>
                   <div>
-                    <p className="font-mono uppercase tracking-wider text-[#7C776E] mb-2">
+                    <p className="font-mono uppercase tracking-wider text-[#5C5850] mb-2">
                       Commissioning Checks
                     </p>
                     <ul className="space-y-1.5 text-[#33312C]">
@@ -366,7 +366,7 @@ export default function App() {
                 key={d.id}
                 className="p-7 sm:p-9 border-r border-b border-[#D6D0C4] bg-[#FAF8F4]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7C776E] mb-4">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#5C5850] mb-4">
                   <span>0{idx + 1}</span>
                   <span className="text-[#B45309]">{d.standardsTag}</span>
                 </div>
@@ -394,7 +394,7 @@ export default function App() {
               <h2 className="font-serif text-4xl sm:text-5xl text-[#141413] mb-5">
                 Nine years from first-fix panels to commercial hybrid plants.
               </h2>
-              <p className="text-sm sm:text-base text-[#45423C] leading-relaxed mb-10">
+              <p className="text-sm sm:text-base text-[#45423C] leading-relaxed max-w-[64ch] mb-10">
                 {PROFILE.extendedBio}
               </p>
 
@@ -435,7 +435,7 @@ export default function App() {
               </figure>
 
               <div className="border border-[#D6D0C4] bg-[#FAF8F4] p-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#7C776E] mb-4">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#5C5850] mb-4">
                   Credentials &amp; Field Standards
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#33312C]">
@@ -449,7 +449,7 @@ export default function App() {
               </div>
 
               <div className="border border-[#D6D0C4] bg-[#FAF8F4] p-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#7C776E] mb-3">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#5C5850] mb-3">
                   Hardware Ecosystem
                 </p>
                 <p className="font-mono text-xs leading-7 text-[#45423C]">
