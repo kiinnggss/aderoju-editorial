@@ -1,9 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, ui-serif, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, ui-serif, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper-base: oklch(0.955 0.012 85);
+  --paper-sheet: oklch(0.972 0.009 86);
+  --paper-tint: oklch(0.935 0.014 84);
+  --ink-carbon: oklch(0.18 0.005 85);
+  --ink-muted: oklch(0.41 0.008 80);
+  --rule-stone: oklch(0.84 0.014 82);
+  --accent-vermilion: oklch(0.55 0.18 35);
+  --accent-vermilion-hover: oklch(0.49 0.18 35);
 }
 
 @layer base {
@@ -13,20 +24,87 @@
   }
 
   body {
+    font-family: var(--font-sans);
+    background-color: var(--paper-base);
+    color: var(--ink-carbon);
     overflow-x: clip;
   }
 
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  abbr {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  sup {
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.5em;
+  }
+
   :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #b45309;
+    outline: 2px solid var(--accent-vermilion);
     outline-offset: 2px;
   }
 }
 
-.editorial-rule {
-  border-color: #d6d0c4;
+.tabular-data {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Subtle inline SVG paper grain for monograph depth */
+.trim-label {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.nav-stable {
+  display: inline-grid;
+  place-items: center;
+}
+
+.nav-stable::after {
+  content: attr(data-label);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.card-title-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.narrow-copy {
+  hyphens: auto;
+}
+
+.editorial-rule {
+  border-color: var(--rule-stone);
+}
+
+.press-cta {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.press-cta:active {
+  transform: scale(0.97);
+}
+
+/* Subtle archival linen paper texture */
 .paper-grain {
   position: fixed;
   inset: 0;
@@ -40,5 +118,9 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .press-cta {
+    transition: none !important;
   }
 }
